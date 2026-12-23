@@ -1,14 +1,14 @@
-// plot_console_text.c
+// plot_line_text.c
 //
 // lineq-arduino
 // Copyright (c) 2026 by David R. Van Wagner
 // MIT License
 
-#if false
 #ifndef _WIN32
+#include <math.h>
 #include <stdio.h>
 
-#include "plot_console.h"
+#include "plot_line.h"
 
 #define PLOT_HALF_SIZE 10
 #define PLOT_SIZE (PLOT_HALF_SIZE * 2 + 1)
@@ -22,9 +22,16 @@ static int point_is_on_line(struct line line, int x, int y)
 {
 	if (line.type == LINE_TYPE_POINT)
 	{
-		struct frac px = frac_reduce(line.point.x);
-		struct frac py = frac_reduce(line.point.y);
-		return px.d == 1 && px.n == x && py.d == 1 && py.n == y;
+		if (line.point.x.d == 0 || line.point.y.d == 0)
+			return 0;
+
+		double point_x = frac_to_double(line.point.x);
+		double point_y = frac_to_double(line.point.y);
+		if (point_x < -PLOT_HALF_SIZE || point_x > PLOT_HALF_SIZE ||
+			point_y < -PLOT_HALF_SIZE || point_y > PLOT_HALF_SIZE)
+			return 0;
+
+		return lround(point_x) == x && lround(point_y) == y;
 	}
 
 	if (line.type == LINE_TYPE_STANDARD_FORM)
@@ -111,5 +118,4 @@ void plot_line(struct line line)
 		putchar('\n');
 	}
 }
-#endif
 #endif
