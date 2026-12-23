@@ -10,3 +10,5 @@ See also
 
 * [lineq-webapp](https://github.com/davervw/lineq-webapp)
 * [lineq-windows](https://github.com/davervw/lineq-windows)
+
+![screenshot](media/screenshot.png)
