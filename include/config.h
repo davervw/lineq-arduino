@@ -1,3 +1,9 @@
+// config.h
+//
+// lineq-arduino
+// Copyright (c) 2026 by David R. Van Wagner
+// MIT License
+
 #ifdef M5TAB5
 #include <M5Unified.h>
 #define M5STACK

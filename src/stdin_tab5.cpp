@@ -1,3 +1,9 @@
+// stdin_tab5.cpp
+//
+// lineq-arduino
+// Copyright (c) 2026 by David R. Van Wagner
+// MIT License
+
 #include "config.h"
 
 #include "stdin_tab5.h"

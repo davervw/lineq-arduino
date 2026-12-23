@@ -1,3 +1,9 @@
+// plot_console_text.c
+//
+// lineq-arduino
+// Copyright (c) 2026 by David R. Van Wagner
+// MIT License
+
 #if false
 #ifndef _WIN32
 #include <stdio.h>

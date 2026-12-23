@@ -1,3 +1,9 @@
+// frac.c
+//
+// lineq-arduino
+// Copyright (c) 2026 by David R. Van Wagner
+// MIT License
+
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>

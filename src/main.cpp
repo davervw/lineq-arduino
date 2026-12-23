@@ -1,3 +1,9 @@
+// main.cpp
+//
+// lineq-arduino
+// Copyright (c) 2026 by David R. Van Wagner
+// MIT License
+
 #include "config.h"
 #include "linefns.h"
 #include "plot_line.h"

@@ -1,3 +1,9 @@
+// plot_line_tab5.cpp
+//
+// lineq-arduino
+// Copyright (c) 2026 by David R. Van Wagner
+// MIT License
+
 #include "config.h"
 
 #include "plot_line.h"
