@@ -111,16 +111,33 @@ void plot_line(struct line line) {
     color_index = (color_index + 1) % (sizeof(colors) / sizeof(*colors));
     int color = colors[color_index];
 
+    double x0 = left;
+    double x1 = left + width - 1;
+    double center_x = left + width / 2.0;
+    double center_y = top + height / 2.0;
+
+    if (line.type == LINE_TYPE_POINT) {
+        const double point_x = frac_to_double(line.point.x);
+        const double point_y = frac_to_double(line.point.y);
+        if (!std::isfinite(point_x) || !std::isfinite(point_y)) {
+            return;
+        }
+
+        const int pixel_x = static_cast<int>(std::lround(center_x + point_x * scale));
+        const int pixel_y = static_cast<int>(std::lround(center_y - point_y * scale));
+        if (pixel_x >= left && pixel_x < left + width &&
+            pixel_y >= top && pixel_y < top + height) {
+            M5.Display.fillCircle(pixel_x, pixel_y, 3, color);
+        }
+        return;
+    }
+
     double slope = frac_to_double(line.slope);
     double y_intercept = frac_to_double(line.y_intercept);
     if (!std::isfinite(slope) || !std::isfinite(y_intercept)) {
         return;
     }
 
-    double x0 = left;
-    double x1 = left + width - 1;
-    double center_x = left + width / 2.0;
-    double center_y = top + height / 2.0;
     double y0 = center_y - (slope * (x0 - center_x) / scale + y_intercept) * scale;
     double y1 = center_y - (slope * (x1 - center_x) / scale + y_intercept) * scale;
     if (clip_line_to_plot(x0, y0, x1, y1)) {

@@ -43,6 +43,10 @@ void loop() {
 static void handle(const char* input, struct line& l) {
   if (l.type == LINE_TYPE_NONE) {
     M5.Display.println("Failed to parse line.");
+  } else if (l.type == LINE_TYPE_POINT) {
+    M5.Display.printf("Point: (%s,%s) from: %s\n",
+      frac_to_string(l.point.x), frac_to_string(l.point.y), input);
+    plot_line(l);
   } else {
     M5.Display.printf("y-intercept: (0,%s), slope: %s from: %s\n", 
       frac_to_string(l.y_intercept), frac_to_string(l.slope), input);
