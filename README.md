@@ -1,6 +1,6 @@
 #lineq-arduino
 
-Line Equations is an 8th/9th grade (US) algebra topic.  This program for Arduino helps demonstrate converting between equation types, and visualizing the equations graphically.
+Line Equations is an 8th/9th grade (US) algebra topic.  This program for Arduino helps demonstrate inputing different equation types, and visualizing the equations graphically.
 
 Currently targets only: M5Stack [Tab5](https://shop.m5stack.com/products/m5stack-tab5-iot-development-kit-esp32-p4) with [Keyboard](https://shop.m5stack.com/products/keyboard-for-tab5)
 
@@ -10,5 +10,6 @@ See also
 
 * [lineq-webapp](https://github.com/davervw/lineq-webapp)
 * [lineq-windows](https://github.com/davervw/lineq-windows)
+* [lineq-c64](https://github.com/davervw/lineq-c64)
 
 ![screenshot](media/screenshot.png)
